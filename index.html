@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>JMP 홈페이지</title>
+<meta name="claude:search" content="물리 동아리 JMP(Junction of Math & Physics)의 홈페이지 시안. 홈, 소개, 활동, 계획서, 보고서, 지원, 관리 탭이 있고 방문자·부원·관리자 화면을 바꿔 보며 실험보고서 작성과 지원서 접수 흐름을 확인한다. 검정과 갈색 도는 빨강, 휘어진 격자 위로 떨어지는 사과 그림이 첫 화면이다.">
+<meta name="description" content="북일고등학교 물리 동아리 JMP. 물리를 사랑하는 사람들을 위한 동아리">
+<meta property="og:title" content="JMP | Junction of Math &amp; Physics">
+<meta property="og:description" content="북일고등학교 물리 동아리">
+<meta property="og:image" content="https://hyundong1lee-gif.github.io/jmp/img/share.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=Graduate&family=IBM+Plex+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="peek" hidden><span>로그인 연결 전 확인용 화면</span><div class="seg" role="group" aria-label="보는 사람 바꾸기"><button data-role="guest">방문자</button><button data-role="member">부원</button><button data-role="admin">관리자</button></div></div>
+<header><div class="top"><a class="logo" href="#home" aria-label="JMP 홈"><img src="img/logo.png" alt="" width="480" height="444"></a><nav aria-label="주요 탭"></nav><button class="who" data-act="login">로그인</button></div></header>
+
+<main>
+<section data-page="home">
+  <div class="hero">
+    <div class="slides" tabindex="0" aria-label="대표 화면 넘겨 보기">
+      <div><canvas role="img" aria-label="휘어진 격자 위에 놓인 사과"></canvas><div class="say"><h1>Junction of<br>Math &amp; Physics</h1><p data-site="tag"></p></div></div>
+      <div class="mid"><img src="img/coil.jpg" alt="코일과 축전기를 전원 장치에 연결하는 실험 책상"><div class="say"><h2>코일 실험</h2><p data-site="place"></p></div></div>
+      <div class="mid"><img src="img/ballbeam.jpg" alt="아두이노와 초음파 센서로 만든 볼앤빔 장치를 조정하는 부원들의 손"><div class="say"><h2>볼앤빔 제작</h2><p>아두이노로 공의 위치를 제어하는 장치</p></div></div>
+    </div>
+    <div class="ctl"></div>
+  </div>
+  <div class="band"><div class="in meet"><img src="img/logo.png" alt="JMP 로고" width="480" height="444"><div>
+    <h2>물리 전 영역을 실험으로 다룹니다</h2>
+    <dl class="facts"><div><dt>분야</dt><dd>물리 전 영역</dd></div><div><dt>장소</dt><dd data-site="place"></dd></div><div><dt>50기</dt><dd data-site="n50"></dd></div><div><dt>51기</dt><dd data-site="n51"></dd></div></dl>
+  </div></div></div>
+  <div class="duo"><img src="img/ballbeam.jpg" alt=""><div><h2>볼앤빔</h2><p>초음파 센서로 공의 위치를 읽고 모터로 빔의 기울기를 바꿔 공을 원하는 자리에 세우는 장치입니다. 아두이노로 제작하고 있습니다.</p><p><a class="btn l" href="#activity">활동 보기</a></p></div></div>
+  <div class="band motto"><div class="cut"><span>Theories should<br>be as simple as<br>possible, but<br>not simpler.</span><span aria-hidden="true">Theories should<br>be as simple as<br>possible, but<br>not simpler.</span></div></div>
+  <div class="band"><div class="in go"><div><h2>JMP에 지원하기</h2><p class="lead">모집 일정과 지원서, 면접 안내를 지원 탭에 모았습니다.</p></div><a class="btn" href="#apply">지원 안내</a></div></div>
+</section>
+
+<section data-page="about" hidden>
+  <div class="head"><div class="in crest"><div><h1>소개</h1><p data-site="tag"></p></div><img src="img/emblem.png" alt="JMP 원형 로고" width="480" height="479"></div></div>
+  <div class="band"><div class="in">
+    <img src="img/jacket.jpg" alt="동아리 점퍼에 붙은 빨간 JMP 패치" style="width:100%;border-radius:12px">
+    <h2 class="gap">JMP는 Junction of Math &amp; Physics의 약자입니다</h2>
+    <p class="lead">수학과 물리가 만나는 지점이라는 뜻입니다. 역학부터 전자기, 현대물리까지 물리 전 영역을 다룹니다.</p>
+    <dl class="facts"><div data-if="teacher"><dt>지도 선생님</dt><dd data-site="teacher"></dd></div><div data-if="lead"><dt>기장</dt><dd data-site="lead"></dd></div><div data-if="vice"><dt>부기장</dt><dd data-site="vice"></dd></div><div><dt>활동 장소</dt><dd data-site="place"></dd></div></dl>
+    <h2 class="gap">활동은 네 갈래로 나뉩니다</h2>
+    <div class="scroll"><table class="stack" style="margin-top:16px"><tbody>
+      <tr><td><b>동아리 내 활동</b></td><td>조를 짜서 실험하고 실험보고서를 남깁니다</td></tr>
+      <tr><td><b>연합활동</b></td><td>교내 다른 동아리와 함께 진행합니다</td></tr>
+      <tr><td><b>포럼</b></td><td>다른 학교와 주제를 정해 발표하고 토론합니다</td></tr>
+      <tr><td><b>학술교류</b></td><td>학술교류 행사에 참여합니다</td></tr></tbody></table></div>
+    <div data-if="history"><h2 class="gap">연혁과 수상</h2><p class="lead" style="white-space:pre-wrap" data-site="history"></p></div>
+    <div data-if="contact"><h2 class="gap">문의</h2><p class="lead" data-site="contact"></p></div>
+  </div></div>
+</section>
+
+<section data-page="activity" hidden><div class="head"><div class="in"><h1>활동</h1><p>실험, 연합활동, 포럼, 학술교류 기록</p></div></div><div class="band"><div class="in" id="r-activity"></div></div></section>
+<section data-page="plan" hidden><div class="head"><div class="in"><h1>계획서</h1><p>조별로 작성하고 부원끼리 함께 봅니다</p></div></div><div class="band"><div class="in" id="r-plan"></div></div></section>
+<section data-page="report" hidden><div class="head"><div class="in"><h1>보고서</h1><p>동아리 실험보고서 양식 그대로 작성합니다</p></div></div><div class="band"><div class="in" id="r-report"></div></div></section>
+<section data-page="apply" hidden><div class="head"><div class="in"><h1>지원</h1><p>모집 일정, 지원서, 면접 안내</p></div></div><div class="band"><div class="in" id="r-apply"></div></div></section>
+<section data-page="manage" hidden><div class="head"><div class="in"><h1>관리</h1><p>부원 등록과 홈페이지 문구</p></div></div><div class="band"><div class="in" id="r-manage"></div></div></section>
+</main>
+
+<div class="rib"></div>
+<footer><div class="in"><img src="img/emblem.png" alt="JMP, Junction of Math &amp; Physics" width="480" height="479"><div>북일고등학교 물리 동아리<br><span data-site="place"></span></div></div></footer>
+<div class="toast" aria-live="polite"></div>
+<script src="config.js"></script>
+<script src="store.js"></script>
+<script src="app.js"></script>
+<script src="hero.js"></script>
+</body>
+</html>

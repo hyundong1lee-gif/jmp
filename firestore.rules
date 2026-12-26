@@ -1,0 +1,80 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 최초 관리자. 다른 관리자는 홈페이지의 관리 탭에서 등록한다.
+    function owners() { return ['ADMIN_EMAIL']; }
+
+    function signedIn() { return request.auth != null && request.auth.token.email_verified == true; }
+    function email() { return request.auth.token.email.lower(); }
+    function isMember() { return signedIn() && (email() in owners() || exists(/databases/$(database)/documents/members/$(email()))); }
+    function isAdmin() {
+      return signedIn() && (email() in owners()
+        || (exists(/databases/$(database)/documents/members/$(email())) && get(/databases/$(database)/documents/members/$(email())).data.role == '관리자'));
+    }
+    function isOpen() { return get(/databases/$(database)/documents/site/recruit).data.open == true; }
+
+    // 관리자 여부 확인용. 실제 문서는 없다.
+    match /adminOnly/{id} { allow get: if isAdmin(); }
+
+    // 홈페이지 문구와 모집 일정: 누구나 읽기
+    match /site/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /activities/{id} {
+      allow read: if isMember();
+      allow write: if isAdmin();
+    }
+
+    // 계획서와 보고서: 부원이 함께 쓰고 삭제는 처음 쓴 사람과 관리자만
+    function docOk() {
+      return request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 200
+        && request.resource.data.at == request.time;
+    }
+    function docDelete() {
+      return isAdmin() || (isMember() && resource.data.uid == request.auth.uid);
+    }
+    match /plans/{id} {
+      allow read: if isMember();
+      allow create: if isMember() && docOk() && request.resource.data.uid == request.auth.uid;
+      allow update: if isMember() && docOk() && request.resource.data.uid == resource.data.uid;
+      allow delete: if docDelete();
+    }
+    match /reports/{id} {
+      allow read: if isMember();
+      allow create: if isMember() && docOk() && request.resource.data.uid == request.auth.uid;
+      allow update: if isMember() && docOk() && request.resource.data.uid == resource.data.uid;
+      allow delete: if docDelete();
+    }
+
+    // 부원 명단: 관리자만. 본인은 자기 등록 여부만 확인
+    match /members/{mail} {
+      allow get: if isAdmin() || (signedIn() && mail == email());
+      allow list, write: if isAdmin();
+    }
+
+    // 지원서: 본인과 관리자만. 접수 중에만 쓰고 고칠 수 있고 면접 일시는 관리자만 적는다
+    function appOk() {
+      let d = request.resource.data;
+      return d.name is string && d.name.size() > 0 && d.name.size() <= 30
+        && d.num is string && d.num.size() > 0 && d.num.size() <= 20
+        && d.why is string && d.why.size() > 0 && d.why.size() <= 3000
+        && d.email == request.auth.token.email
+        && d.at == request.time;
+    }
+    match /applications/{uid} {
+      allow get: if isAdmin() || (signedIn() && uid == request.auth.uid);
+      allow list: if isAdmin();
+      allow create: if signedIn() && uid == request.auth.uid && isOpen() && appOk()
+        && request.resource.data.keys().hasOnly(['name', 'num', 'why', 'email', 'at']);
+      allow update: if (isAdmin()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['iv']))
+        || (signedIn() && uid == request.auth.uid && isOpen() && appOk()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'num', 'why', 'email', 'at']));
+      allow delete: if isAdmin() || (signedIn() && uid == request.auth.uid);
+    }
+  }
+}
